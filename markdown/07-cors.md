@@ -2,6 +2,8 @@
 
 ## 1. 来源由协议、主机和端口共同决定
 
+Origin译为“源”。对本讲的HTTP页面，比较协议、主机和端口是否相同，就能判断是否同源；它不是指Git仓库或项目文件夹的来源。
+
 | 页面与请求 | 是否同源 | 原因 |
 |---|---|---|
 | http://127.0.0.1:3031页面→/api/cases | 是 | 浏览器先请求同一3031 |
@@ -13,11 +15,13 @@
 
 ## 2. CORS决定浏览器是否允许脚本读取跨源响应
 
-CORS是Cross-Origin Resource Sharing，即跨源资源共享。服务器通过响应头表达允许的来源与条件，浏览器据此控制读取；它不是用户身份、数据库权限或防火墙规则。[MDN CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
+CORS是Cross-Origin Resource Sharing，即跨源资源共享，缩写按C-O-R-S排列。服务器通过响应头表达允许的来源与条件，浏览器据此控制读取；它不是用户身份、数据库权限或防火墙规则。[MDN CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS)
 
 curl、Node和服务器之间的请求不会像浏览器页面一样执行该读取限制。因此“curl拿到200”不能证明浏览器也能读；反过来，浏览器报CORS也不等于后端完全没有收到请求。
 
 ## 3. 简单请求与预检
+
+预检的英文是Preflight，指浏览器先询问许可的OPTIONS请求；它不是一次创建、修改或删除业务操作。
 
 符合条件的跨源请求可以直接发送，然后由浏览器检查响应读取许可。JSON POST、自定义X-Lab-Scenario头等通常会使浏览器先发OPTIONS预检，询问目标是否允许该方法和请求头。
 

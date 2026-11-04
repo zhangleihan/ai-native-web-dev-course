@@ -104,12 +104,14 @@ def sections_spec(num: int, key_title: str) -> list[tuple[str, str, str]]:
             ("sql", "d", "SQL：建表、查询、连接与统计"),
             ("storage", "e", "应用接入数据库：参数、连接与数据访问层"),
             ("transactions", "f", "事务、迁移与索引：一致性与查询计划"),
+            ("terms", "g", "术语与缩写：UUID、主键、ORM与事务"),
         ]
     if num == 7:
         out[1:1] = [
             ("fetch", "d", "请求封装与契约：HTTP、错误与数据检查"),
             ("react", "e", "React联调：查询、竞态与表单提交"),
             ("cors", "f", "代理、CORS与联调：定位跨层问题"),
+            ("terms", "g", "术语与缩写：CORS、Promise、Effect与竞态"),
         ]
     if num == 8:
         out[1:1] = [
@@ -117,6 +119,7 @@ def sections_spec(num: int, key_title: str) -> list[tuple[str, str, str]]:
             ("authorization", "e", "资源授权：所有权、角色与负向验证"),
             ("browser-security", "f", "浏览器安全：XSS、CSRF与跨源边界"),
             ("demo", "g", "综合演示：身份、权限与拒绝结果"),
+            ("terms", "h", "术语与概念：认证、会话、JWT与浏览器安全"),
         ]
     if num == 9:
         out[1:1] = [

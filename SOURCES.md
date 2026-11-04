@@ -84,3 +84,11 @@ FDE 案例现包含原 web 前端源码与模拟数据的独立副本，位于 l
 ## 2026-10-29：第7讲前后端集成升级
 
 参考Helsinki Full Stack Open Part2c/d、React Effect及事件处理教程、MDN Fetch/AbortController/CORS、Vite官方代理与环境变量说明，重新组织查询、提交与联调教材。来源用途与范围见[资料导读](labs/integration-basics/READING_GUIDE.md)。新增客户端、代理与故障注入独立编写，复用本课Express应用与存储，不复制第三方完整项目，不重复下载FSO资料。
+
+## 2026-11-05：数据库与前后端集成术语
+
+UUID说明核对RFC9562、PostgreSQL16 UUID类型与Node20 randomUUID文档；CORS与Origin核对MDN官方说明；时间戳与UTF-16计数分别核对PostgreSQL16日期时间类型和MDN String.length。术语解释围绕现有案例独立编写，原来源版权保留，不转载完整文档。
+
+## 2026-11-05：第8讲安全术语
+
+依据OWASP认证、授权、会话管理、密码存储、XSS和CSRF指南，MDN Cookie说明、RFC7519与OpenID Connect Core规范，独立编写第8讲术语解释与理解题。来源链接与使用范围见[安全资料导读](labs/security-basics/READING_GUIDE.md)及[术语页](markdown/08-terms.md)。不转载完整文档，不新增第三方代码或依赖；原资料版权与许可保留。

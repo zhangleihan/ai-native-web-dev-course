@@ -40,3 +40,7 @@
 - 第6讲数据库路线可替换存储；当前重启清空不能用来证明持久化。
 - course-lab含会话/CSRF；此处无账号请求函数不能直接替代它。
 - Next.js现有/remote为只读对照，本次没有把本地UI操作描述为自动更新服务器缓存。
+
+## 术语补充（2026-11-05）
+
+第7讲7/g新增CORS/Origin/预检、请求/响应、Promise/Effect、竞态/取消、防抖/幂等、代理/凭据与UTF-16等说明。[MDN CORS](https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS)和[Origin](https://developer.mozilla.org/en-US/docs/Glossary/Origin)用于核对来源与读取许可；[String.length](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length)用于核对编码单元计数。React和Fetch等概念继续对应本导读已有官方来源。

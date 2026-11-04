@@ -82,7 +82,7 @@ LIMIT $4 OFFSET $5
 
 ## 6. 连接池与事务连接
 
-PostgreSQL服务路线通过pg.Pool复用连接，而不是每个请求都创建新连接。普通单条查询可使用pool.query；事务需要取得一个client，在同一client上执行所有语句，最后归还。[连接池](https://node-postgres.com/features/pooling)、[事务连接](https://node-postgres.com/features/transactions)
+连接池（Connection Pool）复用一组已经建立的数据库连接，减少反复建连。PostgreSQL服务路线通过pg.Pool复用连接，而不是每个请求都创建新连接。普通单条查询可使用pool.query；事务需要取得一个client，在同一client上执行所有语句，最后归还。[连接池](https://node-postgres.com/features/pooling)、[事务连接](https://node-postgres.com/features/transactions)
 
 ```javascript
 const client = await pool.connect();
@@ -140,6 +140,8 @@ with conn.cursor() as cur:
 FastAPI可用带yield的依赖管理一次请求所用连接或会话，在结束时释放；写入应在明确事务边界提交后再返回成功。这里没有额外提供和验证Python PostgreSQL服务，先掌握连接生命周期与错误传播，再按官方教程完成Python接入。
 
 ## 9. ORM、驱动与迁移的关系
+
+ORM全称Object-Relational Mapping，中文为对象关系映射；驱动负责应用与数据库通信，迁移负责按版本演进结构。它们不是三个同义词，详细对照见[术语表](#/part/6/g)。
 
 | 层次 | 直接SQL路线 | ORM路线 | 应理解的边界 |
 |---|---|---|---|

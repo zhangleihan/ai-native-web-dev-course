@@ -19,6 +19,8 @@ COMMIT
 
 ## 2. ACID对应哪些观察
 
+ACID取下面四个英文属性的首字母，用来概括事务的重要性质，不是一条SQL语句或一个数据库产品。
+
 | 属性 | 中文含义 | 本课理解 |
 |---|---|---|
 | Atomicity | 原子性 | 案例和标签关联一起成功或一起撤销 |
@@ -61,7 +63,7 @@ RETURNING id,title,version;
 
 不要把这个参数SQL直接作为独立文件运行，$1等由驱动提供。锁的范围、持有时间和访问顺序会影响等待与死锁；所有更新路径都需要遵守相应规则，不能只在一个按钮后加锁就声称解决了并发。
 
-PostgreSQL使用多版本并发控制组织读取。REPEATABLE READ使本事务读取快照稳定，但仍可能需要在冲突时重试；SERIALIZABLE也不表示程序无需处理重试。PGlite本次单连接练习没有验证这些多连接竞争行为。[PostgreSQL MVCC](https://www.postgresql.org/docs/16/mvcc-intro.html)
+PostgreSQL使用多版本并发控制（MVCC，Multi-Version Concurrency Control）组织读取，即利用不同数据版本协调并发访问。REPEATABLE READ使本事务读取快照稳定，但仍可能需要在冲突时重试；SERIALIZABLE也不表示程序无需处理重试。PGlite本次单连接练习没有验证这些多连接竞争行为。[PostgreSQL MVCC](https://www.postgresql.org/docs/16/mvcc-intro.html)
 
 ## 5. 重复操作与唯一约束
 

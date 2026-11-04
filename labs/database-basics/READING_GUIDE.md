@@ -45,3 +45,7 @@
 - 未验证：真实PostgreSQL TCP、连接池竞争、多连接锁与隔离、Python数据库连接、备份恢复及公网部署。
 
 外部资料保留各自版权、署名和许可；公开访问不等于无条件再分发。本目录只附阅读链接和本课独立实现，不改变原课或框架许可。
+
+## 术语补充（2026-11-05）
+
+第6讲6/g新增UUID、SQL/CRUD、DBMS、主键/外键、ORM、连接池、ACID/MVCC、迁移/种子、索引与SQLSTATE说明。UUID格式与版本依据[RFC9562](https://www.rfc-editor.org/rfc/rfc9562.html)、[PostgreSQL UUID类型](https://www.postgresql.org/docs/16/datatype-uuid.html)及[Node randomUUID](https://nodejs.org/docs/latest-v20.x/api/crypto.html#cryptorandomuuidoptions)；时间戳解释参考[日期时间类型](https://www.postgresql.org/docs/16/datatype-datetime.html)。编号、唯一性约束与授权分别讲解；事务等其余机制沿用前述已列官方资料。

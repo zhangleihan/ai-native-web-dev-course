@@ -60,3 +60,17 @@
 ## 课堂演示补充验证
 
 2026-10-28新增九幕综合演示，复用本课程Express API、内存存储与会话机制；没有复制第三方认证工程。Node20.18环境下全部28项测试与React构建通过，九幕自动执行通过。集成测试连续运行两次，检查初始状态重新建立、预期拒绝、数据不变和报告不含实际凭据。逐幕模式用于终端交互，网页为静态执行记录。版本化demo-example报告来自一次真实执行；本机新报告写入被Git忽略的demo-output。
+
+## 术语阅读补充（2026-11-05）
+
+先读[第8讲术语与概念](../../markdown/08-terms.md)（网页8/h），再用九幕演示定位术语对应的请求。资料与用途如下：
+
+| 官方资料 | 用于核对 |
+|---|---|
+| [OWASP Authentication](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)、[Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) | 身份认证、资源授权、最小权限和默认拒绝 |
+| [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)、[Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) | 会话标识、轮换、失效、盐与密码散列 |
+| [OWASP XSS](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)、[CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html) | 输出上下文与同步令牌防护的区别 |
+| [MDN Cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies) | Cookie与HttpOnly、Secure、SameSite的含义 |
+| [RFC7519](https://www.rfc-editor.org/rfc/rfc7519.html)、[OpenID Connect Core](https://openid.net/specs/openid-connect-core-1_0.html) | JWT声明、常见签名格式与OIDC身份层 |
+
+术语表独立编写。JWT、OAuth/OIDC、MFA与单点登录只作概念比较，本课没有新增这些机制的运行实现。本次仅更新文字与导航；原有实验验证记录仍按其日期和范围理解。

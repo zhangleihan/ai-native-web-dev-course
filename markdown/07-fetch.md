@@ -2,7 +2,7 @@
 
 ## 1. fetch返回的是什么
 
-fetch返回Promise，兑现后得到Response；它包含状态码、头部和可读取的响应体。服务器返回404或503时，通常仍然得到Response，不会仅因状态为4xx/5xx自动进入catch。网络读取失败、主动中止等才可能使Promise拒绝。[MDN Fetch教程](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+fetch是发起网络请求的Web API。Promise是表示异步操作未来结果的对象，不是一个新线程；fetch返回Promise，兑现后得到Response（响应对象）；它包含状态码、头部和可读取的响应体。服务器返回404或503时，通常仍然得到Response，不会仅因状态为4xx/5xx自动进入catch。网络读取失败、主动中止等才可能使Promise拒绝。[MDN Fetch教程](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
 
 ```javascript
 const response = await fetch('/api/cases');

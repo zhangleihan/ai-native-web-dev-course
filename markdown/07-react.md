@@ -35,6 +35,8 @@ function changeFilter(key, value) {
 
 ## 3. 先看一个基础查询Effect
 
+Effect是与外部系统同步的逻辑，useEffect是声明它的React Hook；本节用它使服务器查询与当前筛选保持同步。完整术语对照见[第7讲术语表](#/part/7/g)。
+
 以下可放入已有React组件；组件先定义api、filters、version和result。api.list为前一节业务服务，version在显式重试时加一。
 
 ```jsx

@@ -66,3 +66,7 @@ cd ai-native-web-dev-course
 ## 前后端集成
 
 第7讲重写查询与提交主线，新增7/d请求封装、7/e React联调、7/f代理与CORS专题。配套[联调实验](labs/integration-basics/README.md)提供筛选/分页、创建确认、竞态保护与固定故障注入。默认3031页面代理到3030独立API，无账号或数据库；`npm run demo`验证6组对照，不修改其他运行中实验的数据。
+
+第6、7讲分别增加[数据库术语](markdown/06-terms.md)（`#/part/6/g`）与[联调术语](markdown/07-terms.md)（`#/part/7/g`），补充英文全称、中文解释、课程例子与易混概念；UUID、CORS等也在正文首次出现处作简要说明。
+
+第8讲增加[安全术语与概念](markdown/08-terms.md)（`#/part/8/h`），结合alice/bob请求解释认证、授权、会话、Cookie、JWT、密码散列、XSS、CSRF与CORS，并区分已实现机制和概念拓展。
