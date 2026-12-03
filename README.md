@@ -70,3 +70,19 @@ cd ai-native-web-dev-course
 第6、7讲分别增加[数据库术语](markdown/06-terms.md)（`#/part/6/g`）与[联调术语](markdown/07-terms.md)（`#/part/7/g`），补充英文全称、中文解释、课程例子与易混概念；UUID、CORS等也在正文首次出现处作简要说明。
 
 第8讲增加[安全术语与概念](markdown/08-terms.md)（`#/part/8/h`），结合alice/bob请求解释认证、授权、会话、Cookie、JWT、密码散列、XSS、CSRF与CORS，并区分已实现机制和概念拓展。
+
+## 第8–12讲阅读与练习
+
+每讲先读正文，再做目录中紧接着的课堂练习。遇到不熟悉的概念，可从正文跳到对应专题。学有余力时，再做进阶对照。
+
+| 讲次 | 课堂练习 | 专题与实验 |
+|---|---|---|
+| 第8讲 | [登录与权限](markdown/08-class.md) | [登录状态排查](markdown/08-session-debug.md) |
+| 第9讲 | [订阅任务进度](markdown/09-class.md) | [同一任务的轮询与 SSE 对照](markdown/09-observation.md)、[实时任务术语](markdown/09-terms.md) |
+| 第10讲 | [验证案例查询](markdown/10-class.md) | [检查事务回滚和重试](markdown/10-regression.md)、[测试术语](markdown/10-terms.md) |
+| 第11讲 | [容器部署](markdown/11-class.md) | [数据库迁移和版本回退](markdown/11-release.md) |
+| 第12讲 | [校验案例列表](markdown/12-class.md) | [配套 TypeScript 实验](labs/ai-coding-basics/README.md) |
+
+## 第12–16讲 Agent 开发与交付
+
+从[用编码 Agent 改一个 Web 功能](markdown/12-web-agent.md)开始，走完需求、React 改动和浏览器验收。后续课件接到带依据的 LLM 建议、工具审批、评估和项目展示。各讲的高校资料入口、选读位置和本课练习见[高校课程怎么用](markdown/12-course-map.md)。

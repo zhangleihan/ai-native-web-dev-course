@@ -1,3 +1,5 @@
+SELECT * FROM cases;
+
 -- 1. 投影、筛选、稳定排序与分页；初始返回“链路中断”“吞吐下降”。
 SELECT id,title,industry,difficulty FROM cases
 WHERE industry='通信' ORDER BY created_at,id LIMIT 2 OFFSET 0;

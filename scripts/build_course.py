@@ -25,11 +25,11 @@ LECTURES = [
     (9, "实时 Web 应用", "轮询、SSE 与服务器推送"),
     (10, "测试与软件工程", "API 测试、组件测试与评测分层"),
     (11, "Docker 与部署", "镜像、Compose 与 CI 流水线"),
-    (12, "AI Coding 与 Vibe Coding", "TypeScript 护栏与可验证规格"),
-    (13, "LLM Web Application", "服务端模型、JSON Schema 与流式输出"),
-    (14, "Agentic Web Application", "工具循环、授权与审批状态机"),
+    (12, "用 Agent 开发 Web 应用", "TypeScript 护栏与可验证规格"),
+    (13, "大模型 Web 应用", "服务端模型、JSON Schema 与流式输出"),
+    (14, "带工具的 Agent 应用", "工具循环、授权与审批状态机"),
     (15, "AI-FDE 综合项目", "贯通业务链与小型评估集"),
-    (16, "Demo Day 与架构复盘", "用证据说明系统能力"),
+    (16, "项目展示与复盘", "用证据说明系统能力"),
 ]
 
 # 默认四节；第 3 讲把 JS / 花艺瓶 / 打字游戏拆成独立小节
@@ -115,18 +115,52 @@ def sections_spec(num: int, key_title: str) -> list[tuple[str, str, str]]:
         ]
     if num == 8:
         out[1:1] = [
-            ("sessions", "d", "登录、会话与令牌：认证与失效过程"),
-            ("authorization", "e", "资源授权：所有权、角色与负向验证"),
-            ("browser-security", "f", "浏览器安全：XSS、CSRF与跨源边界"),
-            ("demo", "g", "综合演示：身份、权限与拒绝结果"),
-            ("terms", "h", "术语与概念：认证、会话、JWT与浏览器安全"),
+            ("sessions", "d", "登录与会话"),
+            ("authorization", "e", "资源授权"),
+            ("browser-security", "f", "浏览器安全"),
+            ("demo", "g", "九幕测试报告"),
+            ("terms", "h", "术语速查"),
+            ("session-debug", "i", "会话排查"),
         ]
     if num == 9:
         out[1:1] = [
-            ("sse", "d", "SSE与Express：从报文到任务接口"),
-            ("client", "e", "React订阅：连接、状态与事件去重"),
-            ("reliability", "f", "恢复、取消与部署：连接之外的可靠性"),
+            ("sse", "d", "SSE 报文与接口"),
+            ("client", "e", "在 React 中订阅"),
+            ("reliability", "f", "断线恢复与取消"),
+            ("observation", "g", "轮询与 SSE 对照"),
+            ("terms", "h", "术语速查"),
         ]
+    if num == 10:
+        out[1:1] = [
+            ("api-testing", "d", "写 API 测试"),
+            ("ui-testing", "e", "测试界面"),
+            ("regression", "f", "验证回滚与重试"),
+            ("terms", "g", "术语速查"),
+        ]
+    if num == 11:
+        out[1:1] = [
+            ("containers", "d", "镜像、端口与数据卷"),
+            ("ci", "e", "持续集成"),
+            ("release", "f", "数据库迁移与版本回退"),
+        ]
+    if num == 12:
+        out[1:1] = [
+            ("spec", "d", "任务规格与代码审查"),
+            ("types", "e", "读懂 TypeScript 校验"),
+            ("web-agent", "f", "用编码 Agent 改一个 Web 功能"),
+            ("course-map", "g", "高校课程怎么用"),
+        ]
+    if num == 13:
+        out.insert(1, ("context", "d", "收集资料与核对引用"))
+    if num == 14:
+        out.insert(1, ("harness", "d", "工具调用与运行框架"))
+    if num == 15:
+        out.insert(1, ("evaluation", "d", "设计 Agent 评估任务"))
+    if 8 <= num <= 16:
+        # Put the main exercise next to the lesson overview.
+        practice = next(section for section in out if section[0] == "class")
+        out.remove(practice)
+        out.insert(1, practice)
     return out
 
 
@@ -139,8 +173,9 @@ def main() -> None:
         for kind, letter, sec_title in specs:
             key = str(num) if not letter else f"{num}-{letter}"
             pages[key] = read_lecture_md(num, kind)
-            if kind == "key":
-                sec_title = (MD_DIR / f"{num:02d}-key.md").read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+            if kind == "key" or (kind == "class" and 8 <= num <= 16):
+                heading = (MD_DIR / f"{num:02d}-{kind}.md").read_text(encoding="utf-8").splitlines()[0].removeprefix("# ")
+                sec_title = heading if kind == "key" else f"课堂练习：{heading}"
             sections.append({"id": key, "letter": letter, "title": sec_title})
         parts.append({"id": str(num), "title": title, "hours": 0 if num == 0 else 2, "sections": sections})
 

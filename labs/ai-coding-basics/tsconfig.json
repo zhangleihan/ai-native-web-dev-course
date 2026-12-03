@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "NodeNext",
+    "outDir": "dist",
+    "noEmitOnError": true
+  },
+  "include": ["case-page.mts", "starter.mts"]
+}

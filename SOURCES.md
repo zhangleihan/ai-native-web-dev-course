@@ -92,3 +92,28 @@ UUID说明核对RFC9562、PostgreSQL16 UUID类型与Node20 randomUUID文档；CO
 ## 2026-11-05：第8讲安全术语
 
 依据OWASP认证、授权、会话管理、密码存储、XSS和CSRF指南，MDN Cookie说明、RFC7519与OpenID Connect Core规范，独立编写第8讲术语解释与理解题。来源链接与使用范围见[安全资料导读](labs/security-basics/READING_GUIDE.md)及[术语页](markdown/08-terms.md)。不转载完整文档，不新增第三方代码或依赖；原资料版权与许可保留。
+
+## 第8–11讲教程与练习更新
+
+第8、9讲的概念与观察步骤以本课程的案例库和实时任务实验为准，继续使用[安全资料导读](labs/security-basics/READING_GUIDE.md)及[实时资料导读](labs/realtime-basics/READING_GUIDE.md)的官方材料。第10讲以课程测试为例讲解断言、失败路径与证据，参考 [Node.js 测试运行器](https://nodejs.org/download/release/v20.18.0/docs/api/test.html)、[React 静态渲染](https://react.dev/reference/react-dom/server/renderToStaticMarkup) 和 [Full Stack Open 后端测试](https://fullstackopen.com/en/part4/testing_the_backend/)。第11讲对照现有 Dockerfile、Compose 和 CI 模板，参考 [Docker 多阶段构建](https://docs.docker.com/build/building/multi-stage/)、[Compose 网络](https://docs.docker.com/compose/how-tos/networking/)、[Compose 启动顺序](https://docs.docker.com/compose/how-tos/startup-order/)、[Docker 卷](https://docs.docker.com/engine/storage/volumes/)、[npm ci](https://docs.npmjs.com/cli/v10/commands/npm-ci/) 和 [GitHub Actions](https://docs.github.com/en/actions/get-started/quickstart)。例子围绕本课代码编写，外部文档保留原版权。
+
+## 第8–12讲进阶案例扩充
+
+扩充内容围绕现有会话、实时任务、存储测试与部署配置编写，各页链接对应的官方资料。第12讲教学实验以课程案例列表为例独立编写，参考 [TypeScript 类型断言](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#type-assertions)、[类型收窄](https://www.typescriptlang.org/docs/handbook/2/narrowing.html)、[Node.js 测试运行器](https://nodejs.org/download/release/v20.18.0/docs/api/test.html) 和 [Git diff](https://git-scm.com/docs/git-diff)。实验复用第5讲已锁定的编译器，外部文档保留原版权。
+
+## 美国高校 Agent 开发课程
+
+| 原始材料 | 选读范围 | 本课改编 |
+|---|---|---|
+| Stanford CS193V · Effective Vibecoding（2026 秋） | [课程大纲](https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/syllabus)、[数据库 Web 作业](https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/assignments/a9/)、[Web 小项目](https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/project/miniproject/)、[前端检查点](https://web.stanford.edu/class/archive/cs/cs193v/cs193v.1272/project/checkpoint-2/frontend) | 第12讲把 Web 开发拆成一个 React 功能，第15–16讲采用任务验收与个人贡献复核。 |
+| Stanford CS146S · The Modern Software Developer（2026 秋课程站） | [课程站](https://themodernsoftware.dev/)、[Stanford 课程目录](https://bulletin.stanford.edu/courses/2274401) | 以需求规格、小步改动、检查和人工审查组织第12讲。 |
+| MIT · Missing Semester | [Agentic Coding](https://missing.csail.mit.edu/2026/agentic-coding/) 中的工具、上下文与测试反馈 | 第12讲先请 Agent 读代码并提方案，再在受控开发副本中验证结果。 |
+| CMU 15-113／15-114 · Effective Coding with AI | [Creative Web App 作业](https://www.cs.cmu.edu/~113/project2.html)、[Agent 工具箱作业](https://www.cs.cmu.edu/~113/hw8.html)与[课程说明](https://www.cs.cmu.edu/~113/) | 第12讲记录生成代码的审核，第15–16讲说明个人贡献并展示实现和证据。 |
+| Stanford CS224G · Building and Scaling LLM Applications | [官方日程](https://web.stanford.edu/class/cs224g/schedule.html)中的上下文工程、检索与结构化输出 | 第13讲用固定样本理解基于材料的模型建议。 |
+| Stanford CS329Z · Engineering AI Agents（2026 秋） | [课程日程](https://cs329z.stanford.edu/)、[工具使用](https://web.stanford.edu/class/cs329z/slides/lecture04.pdf)、[评估与基准设计](https://web.stanford.edu/class/cs329z/slides/lecture13.pdf) | 第14讲对照应用如何执行工具，第15讲把环境、停止条件和检查结果写成评估任务。 |
+
+课程站点可公开阅读的内容以链接引用。教材解释、示例和课堂任务围绕本仓库独立编写，原资料保留原版权。外校云服务、登录材料与评分规则由原课程管理。
+
+## 第9、10讲基础知识与术语
+
+第9讲依据 [WHATWG 服务器发送事件规范](https://html.spec.whatwg.org/dev/server-sent-events.html) 、[长轮询与 HTTP 流式响应说明](https://www.rfc-editor.org/rfc/rfc6202.html)和 [WebSocket 协议规范](https://www.rfc-editor.org/rfc/rfc6455)，按本课实验区分浏览器 API、传输格式与任务状态。第10讲对照 [Node.js 测试运行器](https://nodejs.org/download/release/v20.18.0/docs/api/test.html)、[Node.js 断言](https://nodejs.org/download/release/v20.18.0/docs/api/assert.html) 和 [Full Stack Open 后端测试](https://fullstackopen.com/en/part4/testing_the_backend/)，结合案例库说明测试用例、数据准备与测试范围。术语和例子围绕本课独立编写。

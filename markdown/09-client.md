@@ -1,8 +1,10 @@
-# React订阅教程：把连接作为外部系统管理
+# 在 React 中订阅
 
-## 1. 从原生EventSource开始
+拿到任务编号以后，React 要做两件事。用当前状态画出进度条，并让浏览器继续接收事件。收到新进度会引起重新渲染，任务编号却没有变，因此这时应继续使用原来的连接。
 
-在运行中的实验页面打开浏览器控制台，使用页面已经创建的实际任务id。以下代码用于独立观察，不会创建任务；观察结束应手动close。
+## 1. 用原生 EventSource 观察
+
+先在[实时任务实验](#/part/9/b)创建一条任务。在同一页面打开浏览器控制台，把示例里的占位文字换成实际任务编号。代码只订阅已经存在的任务，收到结束事件时会关闭连接，也可执行 `source.close()` 主动停止。
 
 ```javascript
 const taskId = '替换为页面上的任务id';
@@ -20,17 +22,11 @@ source.addEventListener('done', event => {
 source.onerror = () => console.log('连接状态', source.readyState);
 ```
 
-原生EventSource通过GET订阅；构造选项支持凭据设置，但不提供任意Authorization请求头或POST请求体。需要提交参数时，先POST创建任务，再GET订阅。若必须以POST直接读取流，可选择fetch流方案，并自行实现相应解析与恢复。[SSE规范接口](https://html.spec.whatwg.org/multipage/server-sent-events.html#the-eventsource-interface)
+原生 `EventSource` 通过 GET 订阅。需要先提交参数时，页面用 POST 创建任务，再拿返回的编号做 GET。必须随流请求发送 POST 请求体或自定义请求头时，可使用 [fetch 读取响应流](#/part/9/f)，并自己解析报文和处理断线。[WHATWG EventSource 接口](https://html.spec.whatwg.org/multipage/server-sent-events.html#the-eventsource-interface)
 
-## 2. 为什么连接要放在Effect中
+## 2. 用 Effect 管理连接
 
-React渲染描述界面；订阅是对外部系统的连接，不能直接写在组件函数体里。否则每次进度触发setState，组件再渲染时都可能新增一个连接。
-
-Effect在任务编号改变时建立订阅，在切换任务或组件卸载时关闭旧连接。其清理函数应与建立过程对应。开发环境StrictMode可能额外执行一次建立与清理，借此暴露遗留订阅；不应通过去掉清理来掩盖问题。[React useEffect](https://react.dev/reference/react/useEffect)
-
-## 3. 一个可以独立理解的基础组件
-
-以下完整组件只演示首次订阅、状态显示和卸载清理，可放入现有React项目。传入同一实验服务上的taskId；同源API仍由本讲Express提供。这个基础版没有实现手动续传、重复事件去重或完整字段校验，完整版本见配套client/stream.js。
+下面的组件接受一个任务编号。组件显示后，Effect 为这个任务建立连接。切换到别的编号，或离开组件时，清理函数关闭原连接。开发环境启用 Strict Mode 时，React 可能额外运行一次建立与清理，来检查两步是否匹配。[React useEffect](https://react.dev/reference/react/useEffect)
 
 ```jsx
 import {useEffect, useState} from 'react';
@@ -81,11 +77,11 @@ export function TaskStatus({taskId}) {
 }
 ```
 
-每次切换任务会先清空旧快照。JSON.parse成功只代表语法正确，完整实现还验证任务id、状态枚举、整数序号和步骤范围。界面按文本插值显示消息，不将事件内容直接交给innerHTML。
+读代码时找三处。依赖数组 `[taskId]` 决定何时重建连接。事件回调解析消息并调用 `setSnapshot`，进度条随后更新。末尾的清理函数确保组件离开后不再接收消息。基础组件演示首次订阅。完整实验还会检查消息字段、处理重复事件，并提供手动恢复按钮。
 
-## 4. 将“创建”和“订阅”放在不同位置
+## 3. 让创建按钮只负责创建
 
-配套client/main.jsx中的创建按钮只发一次POST，取得快照后保存到state。`Task`组件通过`key={initial.id}`为不同任务建立独立的页面状态，再由useTaskStream观察该任务。
+`client/main.jsx` 的按钮处理函数发 POST，取得快照后记下当前任务，交给页面订阅。
 
 ```jsx
 const task = await request('/tasks', {
@@ -95,24 +91,20 @@ const task = await request('/tasks', {
 setInitial(task);
 ```
 
-这段是点击处理函数中的摘录。重连只重新打开events地址；不要在onerror里重新POST，否则一次网络抖动可能变成多个业务任务。
+原任务连接中断时，只重新 GET 对应的事件地址。这样刷新订阅不会多建一次任务。看到网络错误时，可以提示用户查快照，先弄清现有任务的状态。
 
-## 5. 用state呈现界面，用ref保存处理位置
+## 4. 把进度和日志分开更新
 
-| 数据 | 本实验存放位置 | 原因 |
+完整实验的实现位于 `client/stream.js`。页面上要显示的内容放在 state 中，连接回调之间临时保存的值可放在 ref 中。
+
+| 数据 | 存放位置 | 用途 |
 |---|---|---|
-| 当前快照task | useState | 变化需要重新显示业务状态与进度 |
-| 连接说明connection | useState | 需要向用户说明中断、重连或结束 |
-| 已接收日志rows | useState | 更新可见列表 |
-| 已处理事件序号cursor | useRef | 事件处理时立即读取，不单独驱动渲染 |
-| 最新快照latest | useRef | 防止晚到的旧快照覆盖更新结果 |
-| 当前查询控制器 | useRef | 新查询或卸载时取消失效fetch |
+| 快照、连接说明、日志 | `useState` | 值变化后重新显示在页面上 |
+| 已处理到哪个事件 | `cursor` ref | 重连时知道从哪里接着收 |
+| 最近一次服务端快照 | `latest` ref | 收到旧事件时知道进度条应保留哪个状态 |
+| 查询控制器 | `useRef` | 查询被替换或组件卸载时停止旧请求 |
 
-ref并不是比state更好的通用存储。把界面应该响应的数据只放到ref，会出现数据变了但页面不更新；把连接对象每次写入依赖又可能不断重建Effect。
-
-## 6. 去重与快照更新是两个动作
-
-完整实验检查事件编号与JSON中的seq一致。对同一任务，编号不大于cursor的历史事件不重复追加。更新日志使用函数形式，避免回调捕获过时数组：
+例如，快照已更新到序号 5、第 4 步完成，事件列表却只到 #2。断线恢复补发 #3 时，把它加进事件列表，进度条仍显示第 4 步。两次比较各有用途。与 `cursor` 比较，决定是否追加日志。与最新快照的序号比较，决定可否更新进度。下方摘录只展示日志追加，完整实现还会检查事件编号与 JSON 中的 `seq` 是否一致。
 
 ```javascript
 if (seq > cursor.current) {
@@ -121,34 +113,18 @@ if (seq > cursor.current) {
 }
 ```
 
-这里省略了前面的字段校验。`rows`只保留页面最近30条；服务器历史与页面日志上限是两个不同限制。当前小实验事件很少，生产页面仍需设置容量，不能随连接时间无限增长。
+函数式的 `setRows` 从当前日志生成新列表，避免回调读到过时的数组。页面和服务端各有历史容量。本例页面最多保存 30 行，服务端默认只保留 6 条历史。
 
-用户手动查询快照时，服务器状态可能比尚未消费的历史事件更新。完整实验以seq比较快照新旧，避免旧事件让进度倒退；这些历史仍可按序追加到日志。不能把“状态不倒退”与“所有日志都已经收到”当作同一件事。
+浏览器可能让无编号的消息沿用最近的 `lastEventId`。因此客户端按类型处理，只有 `state` 和 `progress` 是可追加的日志。`reset` 负责重设位置，`snapshot` 和 `done` 负责同步或结束。[WHATWG 事件流解析](https://html.spec.whatwg.org/multipage/server-sent-events.html#interpreting-an-event-stream)
 
-## 7. 自动重连与手动重订阅
+## 5. 自动重连和手动恢复从哪里开始
 
-同一个EventSource因连接中断而重连时，浏览器可携带最近事件的Last-Event-ID。主动close后再new一个EventSource是新的对象，不会继承原对象内部位置。本例在ref里保存cursor，新对象通过`?after=4`表达起点。
+同一个 `EventSource` 自动重连时，可以通过 `Last-Event-ID` 带上最近收到的编号。主动关闭后再建新的对象时，页面从 `cursor` 读出已处理位置，填到 `?after=4` 之类的查询参数里。如果浏览器提供了重连头，服务器优先用头里的位置。这样原 URL 的 `after=4` 不会覆盖浏览器后来收到的 #6。
 
-服务端优先使用Last-Event-ID头，否则使用after查询值。这个顺序很重要：第一次URL里的after可能是4，浏览器后来已收到6；再次自动重连时应从6继续，而不是退回4。
-
-`onerror`不是“任务执行失败”回调。完整实验在CONNECTING时保留重连，连续3次未成功建立连接后停止并显示人工重试入口；成功open后重新计数。若浏览器已进入CLOSED，提示查询快照或重新订阅。这个次数是本课的界面策略，不是SSE协议要求。
-
-## 8. 依赖项决定什么时候重新建立连接
-
-完整Hook依赖任务id、稳定的accept回调、订阅开关和显式重试计数。每条进度只更新快照与日志，不改变这些依赖；状态从RUNNING变为COMPLETED也不会先拆掉连接再重新接收历史。
-
-accept使用useCallback保持引用，任务id变化时才更新；最新状态通过ref读取。这样既避免遗漏依赖，也避免把不断变化的task对象整个放入依赖造成反复订阅。
-
-## 9. 五个按钮的语义
-
-“停止订阅”仅关闭当前观察连接；“重新订阅”按已知位置恢复；“查询快照”发一次GET确认当前状态；“取消任务”发POST改变服务端任务。“从头订阅”将本页面消费位置重置为0，再订阅同一个任务，用于观察完整重放或历史缺口。只有取消任务会改变业务状态。
-
-演示时先停止订阅，过一会儿查询快照，能够看到服务端已继续推进。再重新订阅，确认收到补发；等待任务完成后点“从头订阅”，确认历史不足时收到reset。不要为了让界面“整齐”，在停止订阅时把任务强行标为CANCELLED。
+`EventSource.readyState` 有三种值。`CONNECTING` 表示正在连接或准备重连，`OPEN` 表示连接打开，`CLOSED` 表示已关闭。触发 `onerror` 后，页面可以用它判断该提示等待重连还是手动恢复。任务做到哪一步，另查快照。 [WHATWG EventSource 接口](https://html.spec.whatwg.org/dev/server-sent-events.html#the-eventsource-interface)本实验在连续三次失败后提示手动恢复，成功连上时重新计数。完整 Hook 只随编号、订阅开关、重试次数或依赖编号的校验函数改变而重建连接。进度和日志一直在变，保持它们与重建连接的条件分开即可。
 
 ## 检查点
 
-<details><summary>为什么不能把rows直接加入订阅Effect的依赖？</summary><p>每条事件都会更新rows，导致关闭后再次建连。日志追加使用函数式setState，订阅由任务与显式操作控制。</p></details>
+<details><summary>某同学把 rows 加进订阅 Effect 的依赖。每次收到新日志会发生什么？</summary><p>rows 更新后，Effect 会关闭当前连接并重建。持续新增的日志会带来反复建连。可以用函数式更新追加事件，并将 Effect 依赖设为真正影响订阅地址或开关的值。</p></details>
 
-<details><summary>新EventSource会自动记住上一个对象收到的编号吗？</summary><p>不会。本例显式保存cursor，通过after传入新对象；自动重连则由同一EventSource维护Last-Event-ID。</p></details>
-
-完整源码可从[实验说明](labs/realtime-basics/README.md)定位。继续阅读[恢复、取消与部署](#/part/9/f)。
+不熟悉 `Last-Event-ID`、游标或快照时，先查[术语速查](#/part/9/h)。更多实现入口见[实验说明](labs/realtime-basics/README.md)。接着可以观察[断线恢复与取消](#/part/9/f)。
